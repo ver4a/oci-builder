@@ -2,7 +2,7 @@ FROM registry.fedoraproject.org/fedora-minimal:41
 
 ARG RUNNER_VERSION=6.3.1
 
-RUN dnf5 -y --setopt install_weak_deps=false install podman vim setpriv git nodejs22
+RUN dnf5 -y --setopt install_weak_deps=false install podman buildah vim setpriv git nodejs22
 
 ENV BUILDAH_ISOLATION=chroot
 
