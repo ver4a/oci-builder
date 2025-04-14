@@ -1,8 +1,6 @@
 on:
   push:
 
-env:
-  RUNNER_OS: 'Linux'
 
 jobs:
   oci-builder:
