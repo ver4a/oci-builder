@@ -10,6 +10,8 @@ jobs:
     steps:
       - uses: 'actions/checkout@v4'
 
+      - run: env
+
       - name: 'Build image'
         uses: 'https://github.com/redhat-actions/buildah-build@v2'
         with:
