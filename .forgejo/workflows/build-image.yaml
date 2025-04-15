@@ -35,4 +35,5 @@ jobs:
         uses: 'actions/push-to-registry@v2'
         with:
           image: 'ver4a/oci-builder'
+          tags: 'ci-dev'
           registry: 'registry.uncontrol.me'
