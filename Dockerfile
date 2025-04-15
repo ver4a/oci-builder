@@ -2,6 +2,10 @@ FROM registry.fedoraproject.org/fedora-minimal:41
 
 ARG RUNNER_VERSION=6.3.1
 
+ARG GITHUB_RUN_ID
+
+RUN echo $GITHUB_RUN_ID > /.github_run_id
+
 RUN dnf5 -y --setopt install_weak_deps=false install podman buildah skopeo vim setpriv git nodejs22
 
 ENV BUILDAH_ISOLATION=chroot
