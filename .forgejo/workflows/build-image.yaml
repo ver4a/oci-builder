@@ -3,7 +3,7 @@ on:
 
 jobs:
   oci-builder:
-    name: 'Build oci-builder ver4a-compat'
+    name: 'Build oci-builder'
     runs-on: 'oci-builder'
 
     steps:
