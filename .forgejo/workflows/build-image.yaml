@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 'Build image ver4a-compat'
+      - name: 'Build image'
         uses: 'https://git.uncontrol.me/ver4a-actions/buildah-build@v2-compat'
         with:
           image: 'registry.uncontrol.me/ver4a/oci-builder'
