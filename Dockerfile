@@ -6,7 +6,7 @@ ARG GITHUB_RUN_ID
 
 RUN echo $GITHUB_RUN_ID > /.github_run_id
 
-RUN dnf5 -y --setopt install_weak_deps=false install podman buildah skopeo vim setpriv git nodejs22 diff
+RUN dnf5 -y --setopt install_weak_deps=false install podman buildah skopeo vim setpriv git nodejs22 diffutils
 
 ENV BUILDAH_ISOLATION=chroot
 
