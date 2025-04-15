@@ -16,9 +16,9 @@ jobs:
           containerfiles: 'Dockerfile'
           oci: true
           extra-args: |
-            userns=container
-            security-opt=no-new-privileges
-            annotation=quay.expires-after=
+            --userns=container
+            --security-opt=no-new-privileges
+            --annotation=quay.expires-after=
           build-args: |
             REGISTRY_DOMAIN=${{ vars.REGISTRY_DOMAIN }}
             NAMESPACE=${{ vars.NAMESPACE }}
