@@ -22,3 +22,16 @@ jobs:
           build-args: |
             REGISTRY_DOMAIN=${{ vars.REGISTRY_DOMAIN }}
             NAMESPACE=${{ vars.NAMESPACE }}
+
+      - name: 'Log in to registry'
+        uses: 'actions/podman-login@v1'
+        with:
+          registry: ${{ vars.REGISTRY_DOMAIN }}
+          username: ${{ vars.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name:
+        uses: 'actions/push-to-registry@v2'
+        with:
+          image: 'registry.uncontrol.me/ver4a/oci-builder'
+          registry: 'registry.uncontrol.me'
