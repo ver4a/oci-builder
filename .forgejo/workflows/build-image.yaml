@@ -78,6 +78,3 @@ jobs:
 
       - name: 'Move :ci-dev to :stable'
         run: skopeo copy docker://registry.uncontrol.me/ver4a/oci-builder:ci-dev docker://registry.uncontrol.me/ver4a/oci-builder:stable
-
-      - name: 'Delete development image from registry'
-        run: skopeo delete docker://registry.uncontrol.me/ver4a/oci-builder:ci-dev
