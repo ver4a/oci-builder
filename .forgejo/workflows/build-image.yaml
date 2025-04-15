@@ -13,6 +13,7 @@ jobs:
         uses: 'https://git.uncontrol.me/ver4a-actions/buildah-build@v2-compat'
         with:
           image: 'registry.uncontrol.me/ver4a/oci-builder'
+          tags: 'ci-dev'
           containerfiles: 'Dockerfile'
           oci: true
           extra-args: |
