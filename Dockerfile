@@ -21,7 +21,7 @@ RUN mkdir /.config && chown 65534:65534 /.config
 RUN mkdir /builder /builder/.config && chown -R 65534:65534 /builder
 
 # This works around https://github.com/redhat-actions/podman-login/pull/43, until this PR is merged at least
-RUN mkdir /builder/.docker && touch /builder/.docker/config.json
+RUN mkdir /builder/.docker
 
 WORKDIR /builder
 
