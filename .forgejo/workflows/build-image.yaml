@@ -34,5 +34,5 @@ jobs:
       - name:
         uses: 'actions/push-to-registry@v2'
         with:
-          image: 'registry.uncontrol.me/ver4a/oci-builder'
+          image: 'ver4a/oci-builder'
           registry: 'registry.uncontrol.me'
