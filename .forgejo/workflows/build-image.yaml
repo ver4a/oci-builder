@@ -2,7 +2,7 @@ on:
   push:
 
 jobs:
-  oci-builder:
+  build-oci-builder:
     name: 'Build oci-builder'
     runs-on: 'oci-builder'
 
