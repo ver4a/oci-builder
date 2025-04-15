@@ -29,6 +29,7 @@ jobs:
           registry: ${{ vars.REGISTRY_DOMAIN }}
           username: ${{ vars.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
+          auth_file_path: '$HOME/.config/containers/auth.json'
 
       - name:
         uses: 'actions/push-to-registry@v2'
