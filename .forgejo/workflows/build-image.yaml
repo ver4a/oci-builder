@@ -23,7 +23,7 @@ jobs:
           build-args: |
             REGISTRY_DOMAIN=${{ vars.REGISTRY_DOMAIN }}
             NAMESPACE=${{ vars.NAMESPACE }}
-            GITHUB_RUN_ID=${GITHUB_RUN_ID}
+            GITHUB_RUN_ID=${{ env.GITHUB_RUN_ID }}
 
       - name: 'Log in to registry'
         uses: 'actions/podman-login@v1'
@@ -65,7 +65,7 @@ jobs:
           build-args: |
             REGISTRY_DOMAIN=${{ vars.REGISTRY_DOMAIN }}
             NAMESPACE=${{ vars.NAMESPACE }}
-            GITHUB_RUN_ID=${GITHUB_RUN_ID}
+            GITHUB_RUN_ID=${{ env.GITHUB_RUN_ID }}
 
   release-oci-builder:
     name: 'Release oci-builder'
