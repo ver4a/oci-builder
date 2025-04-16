@@ -33,7 +33,7 @@ jobs:
           password: ${{ secrets.REGISTRY_PASSWORD }}
           auth_file_path: '$HOME/.config/containers/auth.json'
 
-      - name:
+      - name: 'Push :ci-dev to registry'
         uses: 'actions/push-to-registry@v2'
         with:
           image: 'ver4a/oci-builder'
