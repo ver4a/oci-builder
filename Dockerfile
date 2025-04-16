@@ -1,4 +1,4 @@
-FROM registry.fedoraproject.org/fedora-minimal:41
+FROM quay.io/fedora/fedora-minimal:42
 
 ARG RUNNER_VERSION=6.3.1
 
