@@ -13,8 +13,7 @@ ENV BUILDAH_ISOLATION=chroot
 RUN curl -sfL https://code.forgejo.org/forgejo/runner/releases/download/v${RUNNER_VERSION}/forgejo-runner-${RUNNER_VERSION}-linux-amd64 -o /usr/local/bin/forgejo-runner
 RUN chmod +x /usr/local/bin/forgejo-runner
 
-RUN echo "nobody:65536:65536" > /etc/subuid
-RUN echo "nobody:65536:65536" > /etc/subgid
+RUN echo "nobody:65536:65536" > /etc/subuid && echo "nobody:65536:65536" > /etc/subgid
 
 ENV HOME=/builder
 ENV REGISTRY_AUTH_FILE=/builder/.config/containers/auth.json
