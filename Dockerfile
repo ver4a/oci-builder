@@ -1,18 +1,10 @@
 FROM quay.io/fedora/fedora-minimal:42
 
-ARG RUNNER_VERSION=6.3.1
-ARG GITHUB_RUN_ID
-
 ENV BUILDAH_ISOLATION=chroot
 ENV HOME=/builder
 ENV REGISTRY_AUTH_FILE=/builder/.config/containers/auth.json
 
-RUN echo ${GITHUB_RUN_ID} > /.github_run_id
-
 RUN dnf5 -y --setopt install_weak_deps=false install podman buildah skopeo vim setpriv git nodejs22 diffutils gawk
-
-RUN curl -sfL https://code.forgejo.org/forgejo/runner/releases/download/v${RUNNER_VERSION}/forgejo-runner-${RUNNER_VERSION}-linux-amd64 -o /usr/local/bin/forgejo-runner
-RUN chmod +x /usr/local/bin/forgejo-runner
 
 RUN echo "nobody:65536:65536" > /etc/subuid && echo "nobody:65536:65536" > /etc/subgid
 
@@ -35,6 +27,15 @@ RUN shopt -s dotglob && rm -rf /var/cache/* /tmp/* /var/tmp/*
 COPY entrypoint.sh /entrypoint.sh
 
 RUN chmod +x /entrypoint.sh
+
+ARG RUNNER_VERSION=6.3.1
+
+RUN curl -sfL https://code.forgejo.org/forgejo/runner/releases/download/v${RUNNER_VERSION}/forgejo-runner-${RUNNER_VERSION}-linux-amd64 -o /usr/local/bin/forgejo-runner
+RUN chmod +x /usr/local/bin/forgejo-runner
+
+ARG GITHUB_RUN_ID
+
+RUN echo ${GITHUB_RUN_ID} > /.github_run_id
 
 USER 65534:65534
 
