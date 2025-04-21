@@ -1,5 +1,7 @@
 on:
   push:
+    paths:
+      - 'README.md'
   schedule:
     - cron: '0 5 * * 0'
 
