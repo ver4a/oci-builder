@@ -21,7 +21,7 @@ jobs:
           image: 'registry.uncontrol.me/ver4a/oci-builder'
           tags: 'ci-dev'
           context: 'oci-builder'
-          containerfiles: 'oci-builder/Dockerfile'
+          containerfiles: 'oci-builder/Containerfile'
           oci: true
           extra-args: |
             --userns=container
@@ -65,7 +65,7 @@ jobs:
           image: 'registry.uncontrol.me/ver4a/oci-builder'
           tags: 'throwaway'
           context: 'oci-builder'
-          containerfiles: 'oci-builder/Dockerfile'
+          containerfiles: 'oci-builder/Containerfile'
           oci: true
           extra-args: |
             --userns=container
