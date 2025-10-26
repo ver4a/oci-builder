@@ -28,7 +28,7 @@ COPY entrypoint.sh /entrypoint.sh
 
 RUN chmod +x /entrypoint.sh
 
-ARG RUNNER_VERSION=6.3.1
+ARG RUNNER_VERSION=11.2.0
 
 RUN curl -sfL https://code.forgejo.org/forgejo/runner/releases/download/v${RUNNER_VERSION}/forgejo-runner-${RUNNER_VERSION}-linux-amd64 -o /usr/local/bin/forgejo-runner
 RUN chmod +x /usr/local/bin/forgejo-runner
