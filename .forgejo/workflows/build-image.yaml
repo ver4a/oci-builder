@@ -38,6 +38,8 @@ jobs:
       - name: 'Push :ci-dev to registry'
         run: >
           buildah push
+          --compression-format=zstd
+          --compression-level='${{ vars.COMPRESSION_LEVEL }}'
           '${{ vars.REGISTRY_DOMAIN }}/${{ vars.NAMESPACE }}/oci-builder:ci-dev'
 
   test-oci-builder:
