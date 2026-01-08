@@ -30,9 +30,10 @@ jobs:
 
       - name: 'Log in to registry'
         run: >
+          echo '${{ secrets.REGISTRY_PASSWORD }}' |
           buildah login
           -u '${{ vars.REGISTRY_USERNAME }}'
-          -p '${{ secrets.REGISTRY_PASSWORD }}'
+          --password-stdin
           '${{ vars.REGISTRY_DOMAIN }}'
 
       - name: 'Push :ci-dev to registry'
@@ -78,9 +79,10 @@ jobs:
 
       - name: 'Log in to registry'
         run: >
+          echo '${{ secrets.REGISTRY_PASSWORD }}' |
           buildah login
           -u '${{ vars.REGISTRY_USERNAME }}'
-          -p '${{ secrets.REGISTRY_PASSWORD }}'
+          --password-stdin
           '${{ vars.REGISTRY_DOMAIN }}'
 
       - name: 'Move :ci-dev to :stable'
